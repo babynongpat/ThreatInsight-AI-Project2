@@ -21,7 +21,7 @@ async def fetch_feeds_and_process(db, process_func):
     """Fetch intelligence from global sources and CISA KEV."""
     
     # --- PHASE 1: CISA KEV (RECOVERY VERSION) ---
-    print("📡 Connecting to CISA KEV Center...")
+    print("[SCAN] Connecting to CISA KEV Center...")
     # Using a professional User-Agent to avoid blocks
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
     
@@ -44,15 +44,15 @@ async def fetch_feeds_and_process(db, process_func):
                         
                     content = f"Vulnerability in {vuln['vendorProject']} {vuln['product']}. Description: {vuln['shortDescription']}. Required Action: {vuln['requiredAction']}"
                     await process_func(title, source, pub_time, content, sUrl)
-                    print(f"✅ CISA KEV Synchronized: {vuln['cveID']}")
+                    print(f"[SUCCESS] CISA KEV Synchronized: {vuln['cveID']}")
             else:
-                print(f"⚠️ CISA Proxy Issue: HTTP {r.status_code}")
+                print(f"[WARNING] CISA Proxy Issue: HTTP {r.status_code}")
     except Exception as e:
-        print(f"❌ CISA Connection Blocked: {e}")
+        print(f"[ERROR] CISA Connection Blocked: {e}")
 
     # --- PHASE 2: GLOBAL RSS FEEDS ---
     for feed_info in FEEDS:
-        print(f"📡 Scanning Feed: {feed_info['name']}")
+        print(f"[SCAN] Scanning Feed: {feed_info['name']}")
         try:
             feed = feedparser.parse(feed_info['url'])
             for entry in feed.entries[:1]:
@@ -72,7 +72,7 @@ async def fetch_feeds_and_process(db, process_func):
                 await process_func(entry_title, feed_info['name'], entry_time, clean_text, entry_link)
                 
         except Exception as e:
-            print(f"❌ Failed to fetch {feed_info['name']}: {e}")
+            print(f"[ERROR] Failed to fetch {feed_info['name']}: {e}")
 
 from urllib.parse import urlparse
 
@@ -107,8 +107,8 @@ async def scrape_single_url(url: str):
                     "time": time.strftime("%d/%m/%Y %H:%M")
                 }
             else:
-                print(f"⚠️ External Scrape Status: {r.status_code}")
+                print(f"[WARNING] External Scrape Status: {r.status_code}")
                 return None
     except Exception as e:
-        print(f"❌ External Scrape Error: {e}")
+        print(f"[ERROR] External Scrape Error: {e}")
         return None

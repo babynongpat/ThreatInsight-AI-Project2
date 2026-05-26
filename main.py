@@ -37,7 +37,7 @@ scheduler = AsyncIOScheduler()
 async def start_scheduler():
     # A. Initial Sync on Startup
     try:
-        print("🚀 STARTUP: Initializing Deep Intelligence Sync...")
+        print("[STARTUP]: Initializing Deep Intelligence Sync...")
         asyncio.create_task(sync_data_task())
     finally:
         pass
@@ -45,10 +45,10 @@ async def start_scheduler():
     # B. Set up recurring task (Every 30 mins)
     scheduler.add_job(auto_sync_job, 'interval', minutes=30)
     scheduler.start()
-    print("🤖 AUTO-ENGINE: Scheduler is running (Sync every 30 mins)")
+    print("[AUTO-ENGINE]: Scheduler is running (Sync every 30 mins)")
 
 async def auto_sync_job():
-    print("🕒 SCHEDULED: Running Auto Intel Update...")
+    print("[SCHEDULED]: Running Auto Intel Update...")
     await sync_data_task()
 
 # --- API ENDPOINTS ---
@@ -61,7 +61,7 @@ async def serve_frontend():
 @app.get("/news")
 async def get_latest_news(db: Session = Depends(get_db)):
     reports = db.query(models.NewsReport).order_by(models.NewsReport.id.desc()).all()
-    print(f"📡 API /news: Sending {len(reports)} intel reports to frontend")
+    print(f"[API] /news: Sending {len(reports)} intel reports to frontend")
     result = []
     for r in reports:
         result.append({
@@ -109,7 +109,7 @@ async def analyze_custom_url(request: URLRequest):
 async def process_custom_url(url: str):
     db = SessionLocal()
     try:
-        print(f"🔗 MANUAL SCRAPE: {url}")
+        print(f"[URL] MANUAL SCRAPE: {url}")
         sciped_data = await scraper.scrape_single_url(url)
         if sciped_data:
             success = await core_process_and_save(
@@ -129,14 +129,14 @@ async def core_process_and_save(db: Session, entry_title, entry_source, entry_ti
     try:
         existing = db.query(models.NewsReport).filter(models.NewsReport.title == entry_title).first()
         if existing:
-            print(f"⏩ SKIPPED (Already Sync'd): {entry_title}")
+            print(f"[SKIP] (Already Sync'd): {entry_title}")
             return True # Consider it a success if it's already there
 
-        print(f"🧠 ANALYZING: {entry_title}")
+        print(f"[ANALYSIS]: {entry_title}")
         cti_data = await processor.extract_cti_data(clean_text, title=entry_title)
         
         if not cti_data:
-            print(f"❌ FAILED ANALYSIS: {entry_title}")
+            print(f"[FAILED] ANALYSIS: {entry_title}")
             return False
 
         report = models.NewsReport(
@@ -167,10 +167,10 @@ async def core_process_and_save(db: Session, entry_title, entry_source, entry_ti
             ))
 
         db.commit()
-        print(f"✅ SUCCESS: {entry_title}")
+        print(f"[SUCCESS]: {entry_title}")
         return True
     except Exception as e:
-        print(f"💥 FAILED Process: {e}")
+        print(f"[ERROR] FAILED Process: {e}")
         db.rollback()
         return False
 

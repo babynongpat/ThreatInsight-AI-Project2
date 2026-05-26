@@ -1,0 +1,92 @@
+=== REPORT ID 1: ALARM: CISA Added CVE-2026-42897 to KEV Catalog ===
+Vulnerability in Microsoft Microsoft. Description: Microsoft Exchange Server contains a cross-site scripting vulnerability during web page generation in Outlook Web Access and when certain interaction conditions are met, arbitrary JavaScript can be executed in the browser context.. Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+========================================
+
+=== REPORT ID 2: New VoidStealer Malware Bypasses Chrome’s App-Bound Encryption to Steal Passwords and Cookies ===
+A newly discovered malware called VoidStealer has emerged as a serious threat to Chrome users on Windows, using a clever technique to bypass one of the browser’s most important security features. 
+The malware targets Chrome’s App-Bound Encryption, a protection layer Google introduced specifically to keep stored passwords and session cookies out of reach from attackers. What makes VoidStealer stand out is the way it gets around this defense without needing elevated system privileges at all.
+Chrome’s App-Bound Encryption, introduced in July 2024 with Chrome version 127, was designed to tie the browser’s encryption key to Chrome itself. 
+A separate service running with high-level privileges was supposed to block any outside program from requesting that key. The idea was sound: if a stealer cannot get the key, it simply cannot read the data. For a while, it worked reasonably well.
+Analysts at Kaspersky identified and analyzed VoidStealer, noting that the malware surfaced in March 2026 and operates under a malware-as-a-service (MaaS) model. 
+This means its developers rent out the ready-made tool to other attackers, making it accessible to a much wider range of cybercriminals. 
+Kaspersky said in a report shared with Cyber Security News (CSN) that VoidStealer’s bypass method is both novel and highly effective against current browser defenses.
+The malware does not try to steal the encryption key directly. Instead, it waits for Chrome to decrypt its own data during normal operation, then intercepts the master key while it briefly sits in the computer’s memory as readable text. 
+The approach bypasses the encryption not by breaking it, but by going around it entirely without triggering any visible alarms.
+Once the key is captured, VoidStealer can access saved passwords, session cookies, and other sensitive browser data. 
+Session cookies are especially dangerous in the wrong hands because they allow an attacker to log into a victim’s accounts without needing a password at all. This can quickly lead to account hijacking, financial theft, and identity fraud.
+VoidStealer Bypasses Chrome’s App-Bound Encryption
+VoidStealer uses a debugging technique to carry out its attack on the browser. It attaches itself to the Chrome process as a debugger, a tool that developers normally use to inspect and control a running program. 
+By doing this, the malware can monitor Chrome’s internal operations and pause execution at a precise point.
+The malware sets a breakpoint at the exact line of code where Chrome decrypts its stored data. When Chrome reaches that point and the master key appears in memory as readable text, the browser effectively freezes for a split second. 
+VoidStealer reads the key directly from memory before Chrome continues running, and the user sees nothing unusual.
+This technique also works on other browsers built on the Chromium engine, including Microsoft Edge, Brave, Opera, and Vivaldi. 
+
+VoidStealer developers advertising a new method for bypassing App-Bound Encryption (Source – Kaspersky)
+
+Any browser relying on Chrome’s App-Bound Encryption is potentially at risk, which significantly broadens the scope of this threat well beyond Chrome users alone.
+Malware-as-a-Service Widens the Reach
+The MaaS model behind VoidStealer makes it far more dangerous than a typical targeted attack tool. Criminals who lack the technical skills to write their own malware can simply rent access to VoidStealer and deploy it against unsuspecting users. 
+This lowers the barrier for launching attacks and increases the number of potential victims dramatically. This situation highlights a wider problem in browser security. 
+Stealer developers are finding new workarounds faster than browser vendors can roll out patches, and everyday users are the ones who end up paying the price.
+To stay safer, users should avoid storing passwords and payment card details directly in the browser and use a dedicated password manager instead. 
+Downloading software only from trusted,
+========================================
+
+=== REPORT ID 3: Legacy Windows Tool MSHTA Fuels Surge in Silent Malware Attacks ===
+Attackers are increasingly abusing Microsoft’s decades-old MSHTA utility to stealthily deliver stealers, loaders, and persistent malware through phishing, fake software downloads, and LOLBIN-based attack chains.
+The post Legacy Windows Tool MSHTA Fuels Surge in Silent Malware Attacks appeared first on SecurityWeek.
+========================================
+
+=== REPORT ID 4: Webinar: The hidden bottlenecks in network incident response ===
+IT teams are increasingly overwhelmed by alerts from disconnected systems, forcing responders to manually coordinate investigations during network incidents. This webinar explores how automation and AI-assisted workflows can help reduce response delays and improve operational coordination. [...]
+========================================
+
+=== REPORT ID 5: PoC Exploit Released for 20-Year Old PostgreSQL RCE Vulnerability ===
+A proof-of-concept (PoC) exploit has been publicly released for CVE-2026-2005, a critical remote code execution (RCE) vulnerability affecting PostgreSQL’s pgcrypto extension.
+The flaw, rooted in legacy code dating back nearly two decades, highlights the long-standing risks associated with memory handling issues in widely deployed database systems.
+The vulnerability exists in the PGP session key parsing logic within the pgcrypto module, where a heap-based buffer overflow can be triggered using a specially crafted PGP message.
+Successful exploitation enables arbitrary memory read and write operations, ultimately allowing attackers to escalate privileges to PostgreSQL superuser and execute operating system commands.
+20-Year PostgreSQL RCE Exploit
+The exploit targets PostgreSQL instances compiled from a specific vulnerable commit, leveraging predictable memory offsets to bypass protections such as Address Space Layout Randomization (ASLR).
+According to the technical details, the attack begins by corrupting heap memory structures, leading to a controlled pointer leak when PostgreSQL attempts to free manipulated memory chunks.
+This leak provides attackers with insight into heap layout, which is then used to perform arbitrary memory reads and identify executable memory regions.
+Security researcher Varik Matevosyan (var77) published the PoC on GitHub, demonstrating a full exploitation chain from memory corruption to command execution.
+The exploit proceeds by scanning leaked memory for potential code pointers and calculating the base address of the PostgreSQL binary using symbol offset matching.
+Once the base address is validated, the attacker gains the ability to overwrite critical internal variables, including the CurrentUserId field.
+
+By modifying this value to match PostgreSQL’s bootstrap superuser identifier, the exploit effectively escalates privileges within the database environment.
+This allows the attacker to abuse features such as “COPY FROM PROGRAM” to execute arbitrary commands on the host system under the PostgreSQL service account.
+The PoC requires a controlled environment where the PostgreSQL binary matches the vulnerable build, as variations in compilation may affect memory offsets and prevent successful exploitation.
+The exploit also depends on Python-based tooling, including psycopg2 and pwntools, to interact with the database and deliver the payload.
+Security researchers warn that while exploitation may require specific conditions, the release of a working PoC significantly lowers the barrier for threat actors to weaponize the vulnerability.
+Systems exposing PostgreSQL services, particularly those with pgcrypto enabled, could be at risk if unpatched.
+Organizations are strongly advised to review PostgreSQL deployments, disable unnecessary extensions, and apply relevant security updates as they become available.
+Monitoring database logs for anomalous PGP operations and unexpected error messages may also help detect exploitation attempts.
+The disclosure of CVE-2026-2005 serves as a reminder that even mature and widely trusted software can harbor critical vulnerabilities for years, emphasizing the importance of continuous security auditing and timely patch management.
+Follow us on Google News, LinkedIn, and X to Get More Instant Updates.
+The post PoC Exploit Released for 20-Year Old PostgreSQL RCE Vulnerability appeared first on Cyber Security News.
+========================================
+
+=== REPORT ID 6: Verizon DBIR 2026: Vulnerability Exploitation Overtakes Credential Theft as Top Breach Vector ===
+Verizon’s 2026 DBIR finds vulnerability exploitation has overtaken credential abuse as the leading breach vector, as AI accelerates attacks, patching delays worsen, and ransomware and third-party compromises continue to surge.
+The post Verizon DBIR 2026: Vulnerability Exploitation Overtakes Credential Theft as Top Breach Vector appeared first on SecurityWeek.
+========================================
+
+=== REPORT ID 7: Max-severity flaw in ChromaDB for AI apps allows server hijacking ===
+A max-severity vulnerability in the latest Python FastAPI version of the ChromaDB project allows unauthenticated attackers to run arbitrary code on exposed servers. [...]
+========================================
+
+=== REPORT ID 8: GitHub Investigating TeamPCP Claimed Breach of ~4,000 Internal Repositories ===
+GitHub on Tuesday said it's investigating unauthorized access to its internal repositories after the notorious threat actor known as TeamPCP listed the platform's source code and internal organizations for sale on a cybercrime forum.
+
+"While we currently have no evidence of impact to customer information stored outside of GitHub's internal repositories (such as our customers' enterprises,
+========================================
+
+=== REPORT ID 9: What Will Make AI BOMs Real? ===
+A brief overview of the forces at play that will get more organizations on board with creating and consuming AI bill of materials (BOMs).
+========================================
+
+=== REPORT ID 10: Will the massive investments in AI pay off? - ITdaily ===
+Will the massive investments in AI pay off? - ITdaily Itdaily - Will the massive investments in AI pay off? International investment in AI infrastructure is so immense that the regular IT market is buckling under the pressure. What does that mean for organizations starting with AI today? In the US, companies and the government aim to invest at least 500 billion dollars in AI infrastructure. The sheer volume of data centers being erected across the ocean is raising eyebrows among nearly all participants of a roundtable discussion organized by ITdaily. There, five experts share their vision on the impact of AI on the workplace and business operations. Seated around the table are Véronique Van Vlasselaer, Head of AI & Data Science at SAS EMEA, Gianni Cooreman, Senior Director Solution Engineering for Salesforce Benelux, Matthijs van den Langenberg, AI Adoption Lead Benelux at Lenovo, Joris Dresselaers, Business Area Director at Visma, and Wilco Zwerus, Client Solutions Sales Director at Dell Technologies. Together, the participants are convinced of the power of AI. The fact that the strategic implementation of the technology offers broad possibilities is not really up for debate. However, the current market disruption caused by the immense investments in AI data centers is causing some concern. “Massive global investments are accelerating the expansion of AI infrastructure,” says Zwerus. “For organizations new to AI, the most important question isn’t scale, but how they can start strategically, utilizing the capabilities already becoming available without unnecessary complexity or costs, and where AI can deliver immediate business value.” Years of memory capacity He emphasizes the enormous scale of the current AI infrastructure build-out: “The investments being made today are comparable to the production of hundreds of millions of high-performance laptops with 16 GB of memory—well over what the global laptop market delivers in an entire year. It illustrates how AI workloads are rapidly reshaping the demand for computing power and memory capacity.” The investments being made today are comparable to the production of hundreds of millions of high-performance laptops with 16 GB of memory. Wilco Zwerus, Client Solutions Sales Director Dell Technologies “That is truly gargantuan,” van den Langenberg agrees. “Naturally, that has repercussions for the hardware market. Prices are skyrocketing because of it.” Added value comes through software Cooreman notes that all those investments are going toward infrastructure and chips. “But ultimately, the money is earned through the consumption of AI via software applications. Investments in hardware can only pay off if organizations worldwide consume AI capacity through software.” The forecasts made by AI giants are optimistic. Cooreman: “Anthropic, for example, assumes an exponential growth factor of ten per year. Such a company is ordering now out of fear they won’t have enough in a few years. But if that growth doesn’t hold, and companies don’t consume AI on that scale, I wonder what will happen to all those investments.” Ultimately, the money is earned through the consumption of AI via software applications. Gianni Cooreman, Senior Director Solution Engineering Salesforce Benelux Cooreman approaches the AI boom from the perspective of the end customers. “They need to derive value from it.” In other words, the real added value of AI comes from software that uses the technology in a way that creates value. The cost of tokens Van Vlasselaer adds more nuance. “The question is whether Large Language Models (LLMs) are always the right solution. Using those models is very costly.” “The question is whether Large Language Models (LLMs) are always the right solution. Using those models is very costly.” Véronique Van Vlasselaer, Head of AI & Data Science SAS EMEA, Zwerus sees this too. “I predict that in the coming years, managers will not only receive an FTE ( full-time equivalent ) budget, but also a token budget.” “The number of tokens you need to match a human will ensure that you don’t necessarily end up cheaper by embracing AI,” adds Dresselaers. The experts argue that a good AI strategy isn’t purely about efficiency, but rests on a strategic vision where you make processes more powerful through AI. Not always with an LLM “And do we always need AI agents or copilots for that?” Van Vlasselaer wonders. “Some processes can be automated very simply via traditional AI instead of generative AI and LLMs. There are so many processes that use standard data, and you don’t necessarily need LLMs for those.” Dresselaers also emphasizes this. “You don’t do AI for the sake of AI. You can throw AI at everything, but that’s not a good idea. The real gain from AI comes from adoption. The technology must first and foremost improve existing processes.” You can throw AI at everything, but that’s not a good idea. Joris Dresselaers, Business Area Director Visma He points to busy accountants as an exa
+========================================
+
